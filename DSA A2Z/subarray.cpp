@@ -1,0 +1,65 @@
+#include<iostream>
+#include<string>
+#include<vector>
+#include<algorithm>
+#include<map>
+using namespace std;
+int longestsubarray(vector<int> a, long long k) {
+    // map<long long, int> preSumMap;
+    // long long sum = 0;
+    // int len = 0;
+    
+    // for (int i = 0; i < a.size(); i++) {
+    //     sum += a[i];
+    //     if (sum == k) {
+    //         len = max(len, i + 1);
+    //     }
+    //     long long rem = sum - k;
+    //     if (preSumMap.find(rem) != preSumMap.end()) {
+    //         int maxlen = i - preSumMap[rem];
+    //         len = max(len, maxlen);
+    //     }
+    //     if (preSumMap.find(sum) == preSumMap.end()) {
+    //         preSumMap[sum] = i;
+    //     }
+    // }
+    // return len;
+    int left = 0, right = 0;
+    long long sum = a[0];
+    int maxlen = 0;
+    int n = a.size();
+    while(right<n){
+        while(left<=right&&sum>k){
+            sum -= a[left];
+            left++;
+        }
+        if(sum ==k){
+            maxlen = max(maxlen,right - left+1);
+        }
+        right++;
+        if(right<n)sum+=a[right];
+    }
+    return maxlen;
+}
+
+int main() {
+    int n;
+    long long k;
+    
+    cout << "Enter size of array: ";
+    cin >> n;
+
+    cout << "Enter the target sum (k): ";
+    cin >> k;
+
+    vector<int> a(n);
+    cout << "Enter array elements: ";
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    int result = longestsubarray(a, k);
+    cout << "Length of the longest subarray with sum " << k << " is: " << result << endl;
+
+    return 0;
+}
